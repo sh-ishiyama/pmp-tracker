@@ -47,7 +47,7 @@ export function HomeScreen({ onNavigate }: { onNavigate: (s: ScreenKey) => void 
         <h1 className="text-xl font-bold text-gray-900">PMP学習トラッカー</h1>
       </header>
 
-      <Card className="bg-indigo-600 text-white border-none">
+      <Card tone="indigo">
         <p className="text-sm opacity-80">試験まで</p>
         <p className="text-3xl font-bold mt-1">
           {daysLeft >= 0 ? `あと ${daysLeft} 日` : '受験期間中/終了'}
@@ -58,13 +58,13 @@ export function HomeScreen({ onNavigate }: { onNavigate: (s: ScreenKey) => void 
       </Card>
 
       {delay.isAhead ? (
-        <Card className="bg-emerald-50 border-emerald-200">
+        <Card tone="emerald">
           <p className="text-emerald-700 font-semibold">
             順調です（累計 +{delay.deltaHours.toFixed(1)}時間の貯金）
           </p>
         </Card>
       ) : (
-        <Card className="bg-amber-50 border-amber-200">
+        <Card tone="amber">
           <p className="text-amber-700 font-semibold">
             累計 {Math.abs(delay.deltaHours).toFixed(1)}時間の遅れです
           </p>
@@ -99,7 +99,7 @@ export function HomeScreen({ onNavigate }: { onNavigate: (s: ScreenKey) => void 
       ))}
 
       {currentAppPhases.map((phase) => (
-        <Card key={phase.id} className="bg-sky-50 border-sky-100">
+        <Card key={phase.id} tone="sky">
           <p className="text-xs text-sky-600 font-semibold">並行タスク：{phase.name}</p>
           <p className="text-sm text-gray-500 mt-0.5">{phase.description}</p>
           <div className="mt-2">
