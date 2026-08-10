@@ -49,8 +49,11 @@ React + TypeScript + Vite製のPWA。GitHub Actions(`deploy.yml`)経由でGitHub
 
 ## PM Handoff
 
+作業完了時には以下の形式で報告する(Phase 13で実運用版へ更新)。
+
 ```
 Task:
+
 Summary:
 
 Changes:
@@ -62,7 +65,9 @@ Tests:
 Git:
 - Branch:
 - Status:
-- Commit:
+- Changed files:
+- Commit hash:
+- Pushed: Yes / No
 
 Risks:
 -
@@ -73,3 +78,11 @@ Remaining:
 PM decision required:
 -
 ```
+
+補足ルール:
+- `Tests`が存在しない場合は「N/A(理由)」と明記する。
+- `Risks`には今回の変更・検証結果によって起こりうる問題を書く。
+- `Remaining`には今回未実施・未完了の作業を書く。
+- `Commit hash`はcommitしていない場合「No commit」と明記する。
+- `Pushed`はremoteへpush済みなら「Yes」、未pushなら「No」と明記する。
+- `Changed files`には実際に変更・追加・削除したファイルを列挙する。
