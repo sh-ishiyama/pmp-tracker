@@ -1,32 +1,81 @@
-# React + TypeScript + Vite
+# PMP学習トラッカー
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+PMP試験に向けた学習計画、学習時間、模擬試験スコアを記録・可視化する個人用PWAです。
 
-Currently, two official plugins are available:
+データはサーバーへ送信せず、使用しているブラウザの`localStorage`に保存します。認証や外部APIへの接続はありません。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 現在実装されている機能
 
-## React Compiler
+画面下部のナビゲーションから、次の5画面を利用できます。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **ホーム**
+  - 試験期間開始日までの残日数を表示
+  - 計画上の累計時間と実績を比較し、遅れまたは貯金を表示
+  - 残りの目標時間から、必要な週あたり学習ペースを算出
+  - 現在の学習フェーズと今週の目標・実績を表示
+- **記録**
+  - 日付、カテゴリ、学習時間、任意メモを登録
+  - 登録済み学習記録の編集・削除
+  - カテゴリは研修、参考書、問題演習、模試、申請準備、その他に対応
+- **進捗**
+  - 本編の総目標時間に対する累計実績を表示
+  - 週次12週分または月次6か月分の目標・実績をグラフ表示
+  - 学習フェーズ別の期間・目標・実績を表示
+- **模試**
+  - 模擬試験の実施日、ラベル、得点率を登録・削除
+  - 得点率の推移をグラフ表示
+- **計画**
+  - 試験期間と総目標時間を編集
+  - 学習フェーズの追加・編集・削除
+  - 学習データ一式をJSONでエクスポート・インポート
+  - 計画・記録・模試スコアを初期状態へリセット
 
-## Expanding the Oxlint configuration
+PWAとしてホーム画面へ追加でき、ビルド済みの静的ファイルはService Workerによりキャッシュされます。
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## 現在実装されていない機能・制約
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- 問題演習や模擬試験の問題、選択肢、正誤判定、解説コンテンツはありません。「問題演習」は学習時間のカテゴリ、「模試」は得点率の記録機能です。
+- ユーザー認証、サーバー保存、クラウド同期、複数端末間の自動同期はありません。
+- データはブラウザ単位で保存されます。ブラウザデータの削除や端末変更に備え、必要に応じてJSONエクスポートを利用してください。
+- データにはスキーマバージョンが含まれますが、異なるバージョン間のマイグレーション処理は未実装です。
+- 自動テストは未導入です。現在利用できる検証コマンドは型チェックを含むビルドとLintです。
+
+## 技術構成
+
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- Recharts
+- vite-plugin-pwa
+- Oxlint
+
+## ローカルでの実行
+
+Node.js 22を使用します。GitHub ActionsでもNode.js 22でビルドしています。
+
+```bash
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+開発サーバーは通常`http://localhost:5173`で起動します。
+
+## 検証コマンド
+
+```bash
+npm run build
+npm run lint
+```
+
+`npm run build`はTypeScriptの型チェック後に本番用ファイルを`dist/`へ生成します。
+
+## デプロイ
+
+`main`ブランチへのpushを契機に、`.github/workflows/deploy.yml`が次の処理を実行します。
+
+1. `npm ci`
+2. GitHub Pages用のベースパス`/pmp-tracker/`でビルド
+3. `dist/`をGitHub Pagesへデプロイ
+
+ローカル開発時のベースパスは`/`です。
